@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeadAgent AI — Multi-Platform AI Lead Generator</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Navbar -->
+    <header class="top-nav">
+      <div class="brand-section">
+        <div class="brand-logo-glow">
+          <div class="brand-icon">
+            <i data-lucide="zap"></i>
+          </div>
+        </div>
+        <div class="brand-text">
+          <h1>LeadAgent <span class="badge-ai">AI 3.6</span></h1>
+          <p class="brand-subtitle">Multi-Platform B2B & Local Lead Extractor</p>
+        </div>
+      </div>
+
+      <!-- Quick Status & System Actions -->
+      <div class="nav-actions">
+        <div class="connection-status-pill" id="statusPill" title="Integration Status">
+          <span class="status-dot pulse-online"></span>
+          <span class="status-label" id="statusLabel">n8n Agent Ready</span>
+        </div>
+
+        <button class="nav-btn btn-settings" id="openSettingsBtn" title="Webhook & API Settings">
+          <i data-lucide="settings"></i>
+          <span>Settings</span>
+        </button>
+
+        <button class="nav-btn btn-sheets-sync" id="quickSyncBtn" title="Direct Sync to Google Sheets">
+          <i data-lucide="sheet"></i>
+          <span>Google Sheets</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace Layout (Left Hub + Right Live Sheet) -->
+    <main class="main-layout">
+      
+      <!-- ================= LEFT COMMAND HUB ================= -->
+      <aside class="control-panel" id="controlPanel">
+        
+        <!-- Category / Platform Selector Bar -->
+        <div class="section-card category-card">
+          <div class="section-header">
+            <div class="section-title">
+              <i data-lucide="layers" class="section-icon text-cyan"></i>
+              <span>1. Select Platform / Category</span>
+            </div>
+            <span class="active-category-pill" id="currentCategoryBadge">LinkedIn</span>
+          </div>
+
+          <div class="category-grid" id="categoryGrid">
+            <!-- Platform Buttons -->
+            <button class="category-btn active" data-category="linkedin">
+              <div class="cat-icon cat-linkedin"><i data-lucide="linkedin"></i></div>
+              <div class="cat-info">
+                <span class="cat-name">LinkedIn</span>
+                <span class="cat-sub">Decision Makers</span>
+              </div>
+            </button>
+
+            <button class="category-btn" data-category="facebook">
+              <div class="cat-icon cat-facebook"><i data-lucide="facebook"></i></div>
+              <div class="cat-info">
+                <span class="cat-name">Facebook</span>
+                <span class="cat-sub">Local Businesses</span>
+              </div>
+            </button>
+
+            <button class="category-btn" data-category="instagram">
+              <div class="cat-icon cat-instagram"><i data-lucide="instagram"></i></div>
+              <div class="cat-info">
+                <span class="cat-name">Instagram</span>
+                <span class="cat-sub">Brands & Influencers</span>
+              </div>
+            </button>
+
+            <button class="category-btn" data-category="twitter">
+              <div class="cat-icon cat-twitter"><i data-lucide="twitter"></i></div>
+              <div class="cat-info">
+                <span class="cat-name">Twitter / X</span>
+                <span class="cat-sub">Founders & Tech</span>
+              </div>
+            </button>
+
+            <button class="category-btn" data-category="maps">
+              <div class="cat-icon cat-maps"><i data-lucide="map-pin"></i></div>
+              <div class="cat-info">
+                <span class="cat-name">Google Maps</span>
+                <span class="cat-sub">Places & Clinics</span>
+              </div>
+            </button>
+
+            <button class="category-btn" data-category="google">
+              <div class="cat-icon cat-google"><i data-lucide="globe"></i></div>
+              <div class="cat-info">
+                <span class="cat-name">Google Search</span>
+                <span class="cat-sub">Global Web</span>
+              </div>
+            </button>
+
+            <button class="category-btn" data-category="reddit">
+              <div class="cat-icon cat-reddit"><i data-lucide="message-square"></i></div>
+              <div class="cat-info">
+                <span class="cat-name">Reddit</span>
+                <span class="cat-sub">Intent Buyers</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Search Bar & Keyword Section -->
+        <div class="section-card search-card">
+          <div class="section-header">
+            <div class="section-title">
+              <i data-lucide="search" class="section-icon text-emerald"></i>
+              <span>2. Target Niche or Keyword</span>
+            </div>
+          </div>
+
+          <div class="search-input-wrapper">
+            <i data-lucide="search" class="search-input-icon"></i>
+            <input 
+              type="text" 
+              id="nicheInput" 
+              class="styled-input search-input" 
+              placeholder="e.g. Real Estate Agents, Dental Clinics, Marketing Founders..." 
+              value="Real Estate Agents"
+              autocomplete="off"
+            />
+            <button class="clear-search-btn" id="clearSearchBtn" title="Clear">
+              <i data-lucide="x"></i>
+            </button>
+          </div>
+
+          <!-- Prompt Suggestions -->
+          <div class="suggestions-container">
+            <span class="suggestions-label">Quick Suggestions:</span>
+            <div class="suggestions-tags" id="promptSuggestions">
+              <!-- Dynamically populated based on active category -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Country & Major City Selector -->
+        <div class="section-card location-card">
+          <div class="section-header">
+            <div class="section-title">
+              <i data-lucide="map" class="section-icon text-indigo"></i>
+              <span>3. Country & Major City</span>
+            </div>
+            <span class="location-count-badge" id="cityCountBadge">150+ Countries</span>
+          </div>
+
+          <div class="location-select-grid">
+            <!-- Country Select -->
+            <div class="select-group">
+              <label for="countrySelect"><i data-lucide="globe"></i> Select Country</label>
+              <div class="custom-select-wrapper">
+                <select id="countrySelect" class="styled-select">
+                  <!-- Populated by JS -->
+                </select>
+                <i data-lucide="chevron-down" class="select-arrow"></i>
+              </div>
+            </div>
+
+            <!-- Major City Select -->
+            <div class="select-group">
+              <label for="citySelect"><i data-lucide="building-2"></i> Major City / Region</label>
+              <div class="custom-select-wrapper">
+                <select id="citySelect" class="styled-select">
+                  <!-- Populated dynamically based on Country -->
+                </select>
+                <i data-lucide="chevron-down" class="select-arrow"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Searchable Location Filter -->
+          <div class="quick-location-search">
+            <i data-lucide="compass"></i>
+            <input type="text" id="quickLocationFilter" placeholder="Filter country or city instantly..." class="sub-input">
+          </div>
+        </div>
+
+        <!-- Lead Batch & Extraction Settings -->
+        <div class="section-card options-card">
+          <div class="section-header">
+            <div class="section-title">
+              <i data-lucide="sliders" class="section-icon text-purple"></i>
+              <span>4. Extraction Volume & AI Options</span>
+            </div>
+          </div>
+
+          <div class="batch-selector-row">
+            <div class="batch-label">
+              <span>Target Lead Count</span>
+              <strong id="leadCountDisplay">50 Leads (5 Pages)</strong>
+            </div>
+            <div class="batch-buttons" id="batchButtonGroup">
+              <button class="batch-btn" data-count="10">10</button>
+              <button class="batch-btn" data-count="25">25</button>
+              <button class="batch-btn active" data-count="50">50</button>
+              <button class="batch-btn" data-count="100">100+</button>
+            </div>
+          </div>
+
+          <div class="toggles-grid">
+            <label class="custom-toggle">
+              <input type="checkbox" id="requireEmail" checked>
+              <span class="toggle-slider"></span>
+              <span class="toggle-text">Require Valid Email</span>
+            </label>
+            <label class="custom-toggle">
+              <input type="checkbox" id="requireWhatsapp" checked>
+              <span class="toggle-slider"></span>
+              <span class="toggle-text">Require WhatsApp / Phone</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Primary Action CTA Button -->
+        <div class="cta-container">
+          <button class="btn-generate-leads" id="generateLeadsBtn">
+            <span class="btn-glow"></span>
+            <div class="btn-content">
+              <i data-lucide="sparkles" class="pulse-icon"></i>
+              <span id="generateBtnText">Extract Verified Leads</span>
+              <i data-lucide="arrow-right" class="arrow-icon"></i>
+            </div>
+          </button>
+          
+          <div class="query-preview-pill" id="queryPreviewPill">
+            <i data-lucide="terminal"></i>
+            <span id="queryPreviewText">Query: site:linkedin.com/in/ "Real Estate Agents" Dubai</span>
+          </div>
+        </div>
+
+        <!-- Live Scraping Progress Visualizer -->
+        <div class="scraping-progress-panel hidden" id="progressPanel">
+          <div class="progress-header">
+            <div class="progress-title">
+              <span class="spinner-small"></span>
+              <span id="progressStepTitle">Extracting Leads with Gemini 3.6 Flash...</span>
+            </div>
+            <span class="progress-percent" id="progressPercent">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="progress-log" id="progressLog">
+            Initializing multi-page search & AI extraction...
+          </div>
+        </div>
+
+      </aside>
+
+
+      <!-- ================= RIGHT LIVE SPREADSHEET ================= -->
+      <section class="sheet-container" id="sheetContainer">
+        
+        <!-- Sheet Header Bar -->
+        <div class="sheet-top-bar">
+          
+          <!-- Left: Title & Live Lead Counter -->
+          <div class="sheet-title-group">
+            <div class="sheet-icon-box">
+              <i data-lucide="table"></i>
+            </div>
+            <div>
+              <div class="sheet-heading-row">
+                <h2>Live Results Sheet</h2>
+                <!-- Exact Count Badge as requested -->
+                <div class="leads-count-badge" id="leadsCountBadge">
+                  <i data-lucide="database"></i>
+                  <span id="leadsFoundCount">0</span>
+                  <span class="leads-unit">Leads Found</span>
+                </div>
+              </div>
+              <p class="sheet-subtitle">Verified 5-Column Lead Extraction Grid ready for CRM & Google Sheets</p>
+            </div>
+          </div>
+
+          <!-- Right: Action & Export Hub -->
+          <div class="sheet-actions-group">
+            <!-- In-Table Search Filter -->
+            <div class="table-search-box">
+              <i data-lucide="filter"></i>
+              <input type="text" id="tableSearchInput" placeholder="Filter rows by name, email, company..." class="table-search-input">
+            </div>
+
+            <!-- Export Buttons Group -->
+            <div class="export-dropdown-wrapper">
+              <button class="action-btn btn-export-csv" id="exportCsvBtn" title="Download formatted CSV file">
+                <i data-lucide="download"></i>
+                <span>Export CSV</span>
+              </button>
+
+              <button class="action-btn btn-export-json" id="exportJsonBtn" title="Download JSON data">
+                <i data-lucide="file-code"></i>
+                <span>JSON</span>
+              </button>
+
+              <button class="action-btn btn-copy-tsv" id="copyTsvBtn" title="Copy all to Clipboard (Paste in Excel/Sheets)">
+                <i data-lucide="copy"></i>
+                <span>Copy TSV</span>
+              </button>
+
+              <button class="action-btn btn-sync-sheets primary-sync" id="syncGoogleSheetsBtn" title="Send directly to Connected Google Sheets via n8n">
+                <i data-lucide="send"></i>
+                <span>Send to Google Sheet</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Metrics Pill Bar -->
+        <div class="sheet-metrics-bar">
+          <div class="metric-pill">
+            <i data-lucide="check-circle" class="text-emerald"></i>
+            <span>Verified Emails:</span>
+            <strong id="metricEmailRate">0%</strong>
+          </div>
+          <div class="metric-pill">
+            <i data-lucide="message-circle" class="text-emerald"></i>
+            <span>WhatsApp Ready:</span>
+            <strong id="metricWhatsappRate">0%</strong>
+          </div>
+          <div class="metric-pill">
+            <i data-lucide="globe" class="text-cyan"></i>
+            <span>Target Platform:</span>
+            <strong id="metricPlatform">LinkedIn</strong>
+          </div>
+          <div class="metric-pill">
+            <i data-lucide="map-pin" class="text-indigo"></i>
+            <span>Location:</span>
+            <strong id="metricLocation">Dubai, UAE</strong>
+          </div>
+          <div class="metric-pill selection-pill" id="selectedCountPill">
+            <i data-lucide="check-square"></i>
+            <span>Selected: <strong id="selectedRowsCount">0</strong></span>
+          </div>
+        </div>
+
+        <!-- Spreadsheet Viewport -->
+        <div class="spreadsheet-viewport">
+          <div class="table-responsive-wrapper">
+            <table class="leads-spreadsheet" id="leadsTable">
+              <thead>
+                <tr>
+                  <th class="col-checkbox">
+                    <input type="checkbox" id="selectAllCheckbox" title="Select All">
+                  </th>
+                  <th class="col-index">#</th>
+                  <!-- Exact 5 columns required by user -->
+                  <th class="col-firstname sortable" data-sort="firstName">
+                    <div class="th-content">
+                      <i data-lucide="user"></i>
+                      <span>First Name</span>
+                      <i data-lucide="arrow-up-down" class="sort-icon"></i>
+                    </div>
+                  </th>
+                  <th class="col-lastname sortable" data-sort="lastName">
+                    <div class="th-content">
+                      <i data-lucide="user-check"></i>
+                      <span>Last Name</span>
+                      <i data-lucide="arrow-up-down" class="sort-icon"></i>
+                    </div>
+                  </th>
+                  <th class="col-business sortable" data-sort="businessName">
+                    <div class="th-content">
+                      <i data-lucide="briefcase"></i>
+                      <span>Business Name</span>
+                      <i data-lucide="arrow-up-down" class="sort-icon"></i>
+                    </div>
+                  </th>
+                  <th class="col-email sortable" data-sort="primaryEmail">
+                    <div class="th-content">
+                      <i data-lucide="mail"></i>
+                      <span>Primary Email</span>
+                      <i data-lucide="arrow-up-down" class="sort-icon"></i>
+                    </div>
+                  </th>
+                  <th class="col-whatsapp sortable" data-sort="whatsappNumber">
+                    <div class="th-content">
+                      <i data-lucide="phone"></i>
+                      <span>WhatsApp Number</span>
+                      <i data-lucide="arrow-up-down" class="sort-icon"></i>
+                    </div>
+                  </th>
+                  <th class="col-actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="leadsTableBody">
+                <!-- Rows will be injected by JavaScript -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Empty State -->
+          <div class="empty-state" id="emptyState">
+            <div class="empty-state-visual">
+              <div class="empty-icon-glow">
+                <i data-lucide="sparkles"></i>
+              </div>
+            </div>
+            <h3>No Leads Generated Yet</h3>
+            <p>Select your category, enter target keywords, pick your country & city, and click <strong>"Extract Verified Leads"</strong> to populate your sheet.</p>
+            <div class="empty-quick-action">
+              <button class="btn-sample-data" id="loadSampleDataBtn">
+                <i data-lucide="play"></i>
+                <span>Load Sample Verified Leads</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Spreadsheet Footer / Status Bar -->
+        <div class="sheet-footer">
+          <div class="footer-left">
+            <span class="sheet-meta-text" id="footerStatusText">Ready for extraction</span>
+          </div>
+          <div class="footer-right">
+            <div class="pagination-info">
+              <span>Showing <strong id="visibleRowsCount">0</strong> leads</span>
+            </div>
+            <button class="btn-clear-table" id="clearTableBtn" title="Clear all leads">
+              <i data-lucide="trash-2"></i>
+              <span>Clear Sheet</span>
+            </button>
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- Modal: Settings & n8n Webhook Configuration -->
+    <div class="modal-overlay hidden" id="settingsModal">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div class="modal-title">
+            <i data-lucide="settings" class="text-cyan"></i>
+            <h3>Integration & Webhook Settings</h3>
+          </div>
+          <button class="modal-close-btn" id="closeSettingsBtn"><i data-lucide="x"></i></button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="n8nWebhookUrl">
+              <i data-lucide="webhook"></i>
+              <span>n8n Webhook Endpoint URL</span>
+            </label>
+            <input 
+              type="url" 
+              id="n8nWebhookUrl" 
+              class="styled-input" 
+              placeholder="https://risuan20-gmail-com.sg-node8n.serverdoor.com/webhook/sync-sheets"
+              value="https://risuan20-gmail-com.sg-node8n.serverdoor.com/webhook/sync-sheets"
+            />
+            <p class="form-help">Live n8n webhook trigger URL for direct Google Sheets appending.</p>
+          </div>
+
+          <div class="form-group">
+            <label for="googleSheetId">
+              <i data-lucide="sheet"></i>
+              <span>Connected Google Sheet ID or URL</span>
+            </label>
+            <input 
+              type="text" 
+              id="googleSheetId" 
+              class="styled-input" 
+              placeholder="https://docs.google.com/spreadsheets/d/10UKcmZPenW_8JjV6Tm0QDkyeT72mObLjexZwTpnKKls/edit"
+              value="https://docs.google.com/spreadsheets/d/10UKcmZPenW_8JjV6Tm0QDkyeT72mObLjexZwTpnKKls/edit"
+            />
+            <p class="form-help">Google Sheet linked to your n8n workflow (Leads Database).</p>
+          </div>
+
+          <div class="form-group">
+            <label>
+              <i data-lucide="cpu"></i>
+              <span>AI Extraction Engine</span>
+            </label>
+            <div class="engine-badge-box">
+              <span class="engine-badge active">Google Gemini 3.6 Flash</span>
+              <span class="engine-badge">Google Serper API</span>
+              <span class="engine-badge">Auto-Deduplication</span>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-cancel" id="cancelSettingsBtn">Cancel</button>
+          <button class="btn-save-settings" id="saveSettingsBtn">Save Configuration</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lead Detail Modal -->
+    <div class="modal-overlay hidden" id="leadDetailModal">
+      <div class="modal-card lead-detail-card">
+        <div class="modal-header">
+          <div class="modal-title">
+            <i data-lucide="user-check" class="text-emerald"></i>
+            <h3 id="modalLeadName">Lead Profile</h3>
+          </div>
+          <button class="modal-close-btn" id="closeDetailBtn"><i data-lucide="x"></i></button>
+        </div>
+        <div class="modal-body" id="modalLeadContent">
+          <!-- Dynamic details injected here -->
+        </div>
+        <div class="modal-footer">
+          <button class="btn-cancel" id="closeDetailFooterBtn">Close</button>
+          <a href="#" target="_blank" class="btn-whatsapp-chat" id="modalWhatsappDirectLink">
+            <i data-lucide="message-circle"></i>
+            <span>Chat on WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notification Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+  </div>
+
+  <!-- App Script -->
+  <script src="app.js"></script>
+</body>
+</html>

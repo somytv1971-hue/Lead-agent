@@ -1,0 +1,599 @@
+{
+  "id": "lead-ai-multi-platform-v1",
+  "name": "Multi-Platform AI Lead Generator (Google, LinkedIn, FB, Insta, X, Reddit)",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "node-chat-trigger",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "position": [
+        -600,
+        300
+      ],
+      "webhookId": "multi-platform-lead-chat",
+      "typeVersion": 1.3
+    },
+    {
+      "parameters": {
+        "jsCode": "// Multi-Platform Query Builder & Classifier\nconst input = $input.first().json;\nconst rawPrompt = (input.chatInput || '').trim();\n\nlet detectedPlatform = 'google';\nlet isMapsQuery = false;\nlet isSocial = false;\nlet isReddit = false;\nlet cleanNiche = rawPrompt;\n\nconst lower = rawPrompt.toLowerCase();\n\n// Check for custom limit in prompt (default 3 pages / 30 leads)\nlet targetCount = 30;\nconst numMatch = rawPrompt.match(/\\b(10|20|30|40|50|60)\\b/);\nif (numMatch) {\n  targetCount = parseInt(numMatch[1], 10);\n  cleanNiche = cleanNiche.replace(new RegExp('\\\\b' + numMatch[1] + '\\\\b', 'g'), '').trim();\n}\nconst totalPages = Math.min(Math.max(Math.ceil(targetCount / 10), 1), 3);\n\nif (lower.includes('linkedin') || lower.includes('linked in')) {\n  detectedPlatform = 'linkedin';\n  isSocial = true;\n  cleanNiche = cleanNiche.replace(/linkedin/gi, '').replace(/linked in/gi, '').trim();\n} else if (lower.includes('instagram') || lower.includes('insta')) {\n  detectedPlatform = 'instagram';\n  isSocial = true;\n  cleanNiche = cleanNiche.replace(/instagram/gi, '').replace(/insta/gi, '').trim();\n} else if (lower.includes('facebook') || lower.includes('fb')) {\n  detectedPlatform = 'facebook';\n  isSocial = true;\n  cleanNiche = cleanNiche.replace(/facebook/gi, '').replace(/\\bfb\\b/gi, '').trim();\n} else if (lower.includes('twitter') || lower.includes(' x ') || lower.endsWith(' x') || lower.includes('tweet')) {\n  detectedPlatform = 'twitter';\n  isSocial = true;\n  cleanNiche = cleanNiche.replace(/twitter/gi, '').replace(/\\bx\\b/gi, '').trim();\n} else if (lower.includes('reddit')) {\n  detectedPlatform = 'reddit';\n  isReddit = true;\n  cleanNiche = cleanNiche.replace(/reddit/gi, '').trim();\n} else if (lower.includes('map') || lower.includes('places') || lower.includes('near me') || lower.includes('local')) {\n  detectedPlatform = 'maps';\n  isMapsQuery = true;\n  cleanNiche = cleanNiche.replace(/maps/gi, '').replace(/google maps/gi, '').trim();\n}\n\n// Clean up extra spaces/words like \"find\", \"get\", \"leads\"\ncleanNiche = cleanNiche.replace(/^(find|get|scrape|collect|search for)s+/i, '').trim();\n\n// Construct Specialized Dork Queries\nlet searchQuery = cleanNiche;\nif (detectedPlatform === 'linkedin') {\n  searchQuery = 'site:linkedin.com/in/ \"' + cleanNiche + '\" (\"@gmail.com\" OR \"@yahoo.com\" OR \"@outlook.com\" OR \"email\" OR \"contact\" OR \"phone\")';\n} else if (detectedPlatform === 'instagram') {\n  searchQuery = 'site:instagram.com \"' + cleanNiche + '\" (\"@gmail.com\" OR \"DM\" OR \"contact\" OR \"whatsapp\" OR \"email\")';\n} else if (detectedPlatform === 'facebook') {\n  searchQuery = 'site:facebook.com \"' + cleanNiche + '\" (\"@gmail.com\" OR \"contact\" OR \"phone\" OR \"whatsapp\" OR \"call\")';\n} else if (detectedPlatform === 'twitter') {\n  searchQuery = '(site:twitter.com OR site:x.com) \"' + cleanNiche + '\" (\"@gmail.com\" OR \"email\" OR \"DM\" OR \"contact\")';\n} else if (detectedPlatform === 'reddit') {\n  searchQuery = 'site:reddit.com (\"looking for\" OR \"need\" OR \"hiring\" OR \"recommend\" OR \"seeking\") \"' + cleanNiche + '\"';\n} else if (detectedPlatform === 'google') {\n  searchQuery = '\"' + cleanNiche + '\" (\"email\" OR \"@gmail.com\" OR \"contact\" OR \"phone\")';\n}\n\nreturn [{\n  json: {\n    originalPrompt: rawPrompt,\n    cleanNiche: cleanNiche || rawPrompt,\n    platform: detectedPlatform,\n    isMapsQuery: isMapsQuery,\n    isSocial: isSocial,\n    isReddit: isReddit,\n    searchQuery: searchQuery,\n    totalPages: totalPages,\n    targetCount: targetCount,\n    createdAt: new Date().toISOString()\n  }\n}];"
+      },
+      "id": "node-query-builder",
+      "name": "Smart Query Builder",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -380,
+        300
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "cond-is-maps",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.isMapsQuery }}",
+              "rightValue": ""
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "node-route-switch",
+      "name": "Is Maps Query?",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -160,
+        300
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://google.serper.dev/places",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-KEY",
+              "value": "1f50343fa57cc4f273eba14c55759eb7eceb35cf"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ q: $json.cleanNiche, num: 20 }) }}",
+        "options": {}
+      },
+      "id": "node-serper-maps",
+      "name": "Scrape Google Maps API",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        80,
+        160
+      ],
+      "typeVersion": 4.2
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\nconst places = item.places || [];\nconst original = $('Smart Query Builder').first().json;\n\nreturn places.map(p => ({\n  json: {\n    rawTitle: p.title || '',\n    rawSnippet: `Address: ${p.address || ''} | Phone: ${p.phoneNumber || ''} | Category: ${p.category || ''} | Rating: ${p.rating || ''} (${p.ratingCount || 0} reviews)`,\n    url: p.website || '',\n    platform: 'Google Maps',\n    phone: p.phoneNumber || '',\n    address: p.address || '',\n    category: p.category || '',\n    rating: p.rating || null,\n    searchQuery: original.originalPrompt\n  }\n}));"
+      },
+      "id": "node-process-maps",
+      "name": "Process Maps Results",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        300,
+        160
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "jsCode": "const queryData = $('Smart Query Builder').first().json;\nconst totalPages = queryData.totalPages || 3;\nconst pages = Array.from({ length: totalPages }, (_, i) => i + 1);\n\nreturn pages.map(page => ({\n  json: {\n    page: page,\n    searchQuery: queryData.searchQuery,\n    platform: queryData.platform,\n    originalPrompt: queryData.originalPrompt\n  }\n}));"
+      },
+      "id": "node-set-pagination",
+      "name": "Setup Pagination",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        80,
+        440
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      },
+      "id": "node-page-loop",
+      "name": "Loop Over Search Pages",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        280,
+        440
+      ],
+      "typeVersion": 3
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://google.serper.dev/search",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-KEY",
+              "value": "1f50343fa57cc4f273eba14c55759eb7eceb35cf"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ q: $json.searchQuery, page: $json.page, num: 10 }) }}",
+        "options": {}
+      },
+      "id": "node-serper-search",
+      "name": "Custom Google & Social Search API",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        480,
+        440
+      ],
+      "typeVersion": 4.2
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst queryMeta = $('Smart Query Builder').first().json;\nconst output = [];\n\nfor (const item of items) {\n  const organic = item.json.organic || [];\n  for (const r of organic) {\n    output.push({\n      json: {\n        rawTitle: r.title || '',\n        rawSnippet: r.snippet || '',\n        url: r.link || '',\n        platform: queryMeta.platform.toUpperCase(),\n        searchQuery: queryMeta.originalPrompt,\n        position: r.position || 0\n      }\n    });\n  }\n}\n\nreturn output;"
+      },
+      "id": "node-flatten-search",
+      "name": "Flatten Search Items",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        700,
+        440
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "compare": "selectedFields",
+        "fieldsToCompare": "url",
+        "options": {}
+      },
+      "id": "node-dedup-candidates",
+      "name": "Deduplicate Candidate URLs",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "position": [
+        950,
+        300
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst queryInfo = $('Smart Query Builder').first().json;\n\n// Prepare batch payload for Gemini AI to extract leads accurately in one go\nconst candidatesList = items.map((item, idx) => {\n  const j = item.json;\n  return {\n    id: idx + 1,\n    platform: j.platform || queryInfo.platform,\n    title: j.rawTitle || '',\n    snippet: j.rawSnippet || '',\n    url: j.url || '',\n    knownPhone: j.phone || ''\n  };\n});\n\nconst promptText = 'You are a world-class AI Lead Generation Specialist. Extract structured B2B/B2C leads from these search results.\\n\\nUser Intent: ' + (queryInfo.originalPrompt || '') + '\\nTarget Platform: ' + (queryInfo.platform || '') + '\\n\\nCandidates Data:\\n' + JSON.stringify(candidatesList) + '\\n\\nExtraction Rules:\\n1. Extract contact person (First Name, Last Name). If only a business name is present, extract First Name and Last Name from business owner or doctor or leave empty.\\n2. Business Name: The exact business or company name.\\n3. Primary Email: Extract any email address found in snippet, title, or bio.\\n4. Whatsapp Number / Phone: Use the knownPhone provided in candidates data or any phone number in snippet. Do NOT leave empty if knownPhone is provided!\\n\\nReturn ONLY a valid JSON object matching this schema:\\n{\\n  \"leads\": [\\n    {\\n      \"firstName\": \"\",\\n      \"lastName\": \"\",\\n      \"jobTitle\": \"\",\\n      \"businessName\": \"\",\\n      \"primaryEmail\": \"\",\\n      \"whatsappNumber\": \"\"\\n    }\\n  ]\\n}';\n\nconst geminiPayload = {\n  contents: [\n    {\n      parts: [\n        {\n          text: promptText\n        }\n      ]\n    }\n  ],\n  generationConfig: {\n    responseMimeType: 'application/json',\n    temperature: 0.2\n  }\n};\n\nreturn [{\n  json: {\n    query: queryInfo.originalPrompt,\n    targetPlatform: queryInfo.platform,\n    candidates: candidatesList,\n    totalCandidates: candidatesList.length,\n    geminiPayload: geminiPayload\n  }\n}];"
+      },
+      "id": "node-prep-ai-payload",
+      "name": "Prepare AI Extraction Payload",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1180,
+        300
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "key",
+              "value": "AQ.Ab8RN6K_k-zoJD2EosD9K6RkFFHPlvrplWGPhWSwkXzeTpC4dg"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.geminiPayload) }}",
+        "options": {}
+      },
+      "id": "node-gemini-extractor",
+      "name": "Gemini AI Lead Extractor",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1400,
+        300
+      ],
+      "typeVersion": 4.2,
+      "onError": "continueRegularOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse Gemini AI structured output with guaranteed contact mapping\nconst input = $input.first().json;\nconst candidates = $('Prepare AI Extraction Payload').first().json.candidates || [];\n\nlet extractedLeads = [];\n\ntry {\n  if (input.candidates && input.candidates[0] && input.candidates[0].content) {\n    const rawText = input.candidates[0].content.parts[0].text;\n    const parsed = JSON.parse(rawText);\n    if (parsed && Array.isArray(parsed.leads)) {\n      extractedLeads = parsed.leads;\n    }\n  }\n} catch (err) {\n  console.log('AI Parsing fallback triggered:', err.message);\n}\n\n// Map each candidate and merge AI output + candidate phone/emails\nreturn candidates.map((c, idx) => {\n  const ai = extractedLeads[idx] || {};\n  const text = (c.title || '') + ' ' + (c.snippet || '');\n  const emailMatch = text.match(/([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,})/);\n  \n  let fName = ai.firstName || '';\n  let lName = ai.lastName || '';\n  if (!fName && c.title && (c.title.startsWith('Dr.') || c.title.startsWith('Mr.') || c.title.includes('-'))) {\n    const clean = c.title.replace(/^(Dr.|Mr.|Mrs.|Ms.|Prof.)\\s+/i, '').split(/[-|–•]/)[0].trim();\n    const parts = clean.split(/\\s+/);\n    if (parts.length > 1) {\n      fName = parts[0];\n      lName = parts.slice(1).join(' ');\n    }\n  }\n\n  const businessName = ai.businessName || c.title || '';\n  const primaryEmail = ai.primaryEmail || (emailMatch ? emailMatch[0] : '');\n  const whatsappNumber = ai.whatsappNumber || c.knownPhone || '';\n\n  return {\n    json: {\n      \"First Name\": fName,\n      \"Last Name\": lName,\n      \"Business Name\": businessName,\n      \"Primary Email\": primaryEmail,\n      \"Whatsapp number\": whatsappNumber\n    }\n  };\n});"
+      },
+      "id": "node-format-leads",
+      "name": "Format & Normalize Leads",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1620,
+        300
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "or",
+          "conditions": [
+            {
+              "id": "cond-has-email",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json['Primary Email'] }}",
+              "rightValue": ""
+            },
+            {
+              "id": "cond-has-phone",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json['Whatsapp number'] }}",
+              "rightValue": ""
+            },
+            {
+              "id": "cond-has-biz",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json['Business Name'] }}",
+              "rightValue": ""
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "node-filter-valid",
+      "name": "Filter Valid Leads",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1840,
+        300
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "jsCode": "// Multi-Field Deduplication Engine (Email, Phone, Business Name)\nconst items = $input.all();\n\nconst seenEmails = new Set();\nconst seenPhones = new Set();\nconst seenBusinesses = new Set();\nconst uniqueLeads = [];\n\nfor (const item of items) {\n  const l = item.json || {};\n  const email = (l['Primary Email'] || '').toString().trim().toLowerCase();\n  const phone = (l['Whatsapp number'] || '').toString().replace(/\\D/g, '');\n  const biz = (l['Business Name'] || '').toString().trim().toLowerCase();\n\n  // Skip duplicate within the batch\n  const isDuplicateEmail = email && seenEmails.has(email);\n  const isDuplicatePhone = phone.length >= 7 && seenPhones.has(phone);\n  const isDuplicateBiz = biz && seenBusinesses.has(biz);\n\n  if (isDuplicateEmail || isDuplicatePhone || isDuplicateBiz) {\n    continue; // Skip duplicate!\n  }\n\n  if (email) seenEmails.add(email);\n  if (phone.length >= 7) seenPhones.add(phone);\n  if (biz) seenBusinesses.add(biz);\n\n  uniqueLeads.push(item);\n}\n\nreturn uniqueLeads;"
+      },
+      "id": "node-dedup-leads",
+      "name": "Deduplicate Unique Leads",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        2060,
+        300
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "10UKcmZPenW_8JjV6Tm0QDkyeT72mObLjexZwTpnKKls",
+          "cachedResultName": "Leads Database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10UKcmZPenW_8JjV6Tm0QDkyeT72mObLjexZwTpnKKls/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gid=0",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10UKcmZPenW_8JjV6Tm0QDkyeT72mObLjexZwTpnKKls/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {
+            "First Name": "={{ $json['First Name'] }}",
+            "Last Name": "={{ $json['Last Name'] }}",
+            "Business Name": "={{ $json['Business Name'] }}",
+            "Primary Email": "={{ $json['Primary Email'] }}",
+            "Whatsapp number": "={{ $json['Whatsapp number'] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "First Name",
+              "displayName": "First Name",
+              "type": "string",
+              "required": false,
+              "display": true
+            },
+            {
+              "id": "Last Name",
+              "displayName": "Last Name",
+              "type": "string",
+              "required": false,
+              "display": true
+            },
+            {
+              "id": "Business Name",
+              "displayName": "Business Name",
+              "type": "string",
+              "required": false,
+              "display": true
+            },
+            {
+              "id": "Primary Email",
+              "displayName": "Primary Email",
+              "type": "string",
+              "required": false,
+              "display": true
+            },
+            {
+              "id": "Whatsapp number",
+              "displayName": "Whatsapp number",
+              "type": "string",
+              "required": false,
+              "display": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "node-google-sheets",
+      "name": "Append Leads to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        2280,
+        300
+      ],
+      "typeVersion": 4.5,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "XABjsVa5b13EPjeW",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Smart Query Builder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Smart Query Builder": {
+      "main": [
+        [
+          {
+            "node": "Is Maps Query?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Maps Query?": {
+      "main": [
+        [
+          {
+            "node": "Scrape Google Maps API",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Setup Pagination",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scrape Google Maps API": {
+      "main": [
+        [
+          {
+            "node": "Process Maps Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process Maps Results": {
+      "main": [
+        [
+          {
+            "node": "Deduplicate Candidate URLs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Setup Pagination": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Search Pages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Search Pages": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Custom Google & Social Search API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Custom Google & Social Search API": {
+      "main": [
+        [
+          {
+            "node": "Flatten Search Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Flatten Search Items": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Search Pages",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Deduplicate Candidate URLs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Deduplicate Candidate URLs": {
+      "main": [
+        [
+          {
+            "node": "Prepare AI Extraction Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare AI Extraction Payload": {
+      "main": [
+        [
+          {
+            "node": "Gemini AI Lead Extractor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini AI Lead Extractor": {
+      "main": [
+        [
+          {
+            "node": "Format & Normalize Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format & Normalize Leads": {
+      "main": [
+        [
+          {
+            "node": "Filter Valid Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Valid Leads": {
+      "main": [
+        [
+          {
+            "node": "Deduplicate Unique Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Deduplicate Unique Leads": {
+      "main": [
+        [
+          {
+            "node": "Append Leads to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true
+  }
+}

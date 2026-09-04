@@ -1,0 +1,20 @@
+{
+  "name": "lead-agent-ai",
+  "version": "1.0.0",
+  "description": "Multi-Platform AI Lead Generation Agent Frontend Dashboard",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx serve .",
+    "build": "echo 'Build successful'"
+  },
+  "keywords": [
+    "lead-generation",
+    "n8n",
+    "gemini-ai",
+    "b2b-leads",
+    "scraper"
+  ],
+  "author": "MD Radyan",
+  "license": "MIT"
+}

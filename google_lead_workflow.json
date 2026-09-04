@@ -1,0 +1,1562 @@
+{
+  "id": "P7OcRpGFVP7Lved7",
+  "name": "Automate Lead Generation from Google Search & Maps to Google Sheets",
+  "active": false,
+  "isArchived": false,
+  "versionId": "0423b17a-fdf8-4686-b009-279d9c852adf",
+  "activeVersionId": null,
+  "triggerCount": 0,
+  "nodeCount": 36,
+  "createdAt": "2026-08-29T08:26:16.246Z",
+  "updatedAt": "2026-08-30T03:04:30.520Z",
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": true,
+    "timeSavedPerExecution": 0
+  },
+  "tags": [],
+  "parentFolderId": null,
+  "scopes": [
+    "execution:reveal",
+    "workflow:create",
+    "workflow:delete",
+    "workflow:disableRedaction",
+    "workflow:enableRedaction",
+    "workflow:execute",
+    "workflow:execute-chat",
+    "workflow:export",
+    "workflow:import",
+    "workflow:list",
+    "workflow:move",
+    "workflow:publish",
+    "workflow:read",
+    "workflow:share",
+    "workflow:unpublish",
+    "workflow:unshare",
+    "workflow:update"
+  ],
+  "canExecute": true,
+  "connections": {
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait2": {
+      "main": [
+        [
+          {
+            "node": "Extract Information",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract URLs": {
+      "main": [
+        [
+          {
+            "node": "Filter Google URLs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scrape Site2": {
+      "main": [
+        [
+          {
+            "node": "If Site scrapped",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Site Exists": {
+      "main": [
+        [
+          {
+            "node": "Exclude Articles and Blogs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Site exists": {
+      "main": [
+        [
+          {
+            "node": "Remove Duplicates3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set All Fields": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Validating Unique Results",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Scrape Map Sites",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Site scrapped": {
+      "main": [
+        [
+          {
+            "node": "Extract Required Fields",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items1": {
+      "main": [
+        [
+          {
+            "node": "Not Duplicate Search Results",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Scrape Site2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scrape Map Sites": {
+      "main": [
+        [
+          {
+            "node": "Wait2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove Duplicates": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Google URLs": {
+      "main": [
+        [
+          {
+            "node": "Remove Duplicates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove Duplicates3": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scrape Google Maps": {
+      "main": [
+        [
+          {
+            "node": "Extract URLs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set URL Validaiton": {
+      "main": [
+        [
+          {
+            "node": "Validating Unique Results",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Setting Pagination": {
+      "main": [
+        [
+          {
+            "node": "Loop for Multiple Page Search",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Information": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Set URL for Validation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Flatten Output Items": {
+      "main": [
+        [
+          {
+            "node": "Information Extraction",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Set URL Validaiton",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Information Extraction": {
+      "main": [
+        [
+          {
+            "node": "Remove Duplicates From Searches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Query for Maps": {
+      "main": [
+        [
+          {
+            "node": "Scrape Google Maps",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set URL for Validation": {
+      "main": [
+        [
+          {
+            "node": "Not Duplicate Search Results",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Extract Required Fields": {
+      "main": [
+        [
+          {
+            "node": "Set All Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Custom Google Search API": {
+      "main": [
+        [
+          {
+            "node": "Flatten Output Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validating Unique Results": {
+      "main": [
+        [
+          {
+            "node": "If Site exists",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Exclude Articles and Blogs": {
+      "main": [
+        [
+          {
+            "node": "Remove Duplicates For Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Setting Pagination",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Prepare Query for Maps",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get row(s) in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Not Duplicate Search Results": {
+      "main": [
+        [
+          {
+            "node": "If Site Exists",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove Duplicates For Sheets": {
+      "main": [
+        [
+          {
+            "node": "Add Search Results in Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop for Multiple Page Search": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Custom Google Search API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove Duplicates From Searches": {
+      "main": [
+        [
+          {
+            "node": "Loop for Multiple Page Search",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "7d201470-30cf-46f0-b0c8-a82ce6279108",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "position": [
+        -656,
+        1200
+      ],
+      "webhookId": "7058453f-20ea-4f70-b9b8-0e4063a52ad2",
+      "typeVersion": 1.3
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "79d732fc-8a88-4a84-8a18-8cc9b689b3c0",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json[\"Email ID\"] }}",
+              "rightValue": ""
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "1b526160-e1b8-454c-8163-33d04252610a",
+      "name": "If",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        944,
+        608
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "10UKcmZPenW_8JjV6Tm0QDkyeT72mObLjexZwTpnKKls",
+          "mode": "id",
+          "cachedResultName": "Leads Database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10UKcmZPenW_8JjV6Tm0QDkyeT72mObLjexZwTpnKKls/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10UKcmZPenW_8JjV6Tm0QDkyeT72mObLjexZwTpnKKls/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {
+            "First Name": "={{ $json.firstName }}",
+            "Last Name": "={{ $json.lastName }}",
+            "Business Name": "={{ $json.businessName }}",
+            "Primary Email": "={{ $json.primaryEmail }}",
+            "Whatsapp number": "={{ $json.whatsappNumber }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "First Name",
+              "displayName": "First Name",
+              "type": "string",
+              "required": false,
+              "display": true
+            },
+            {
+              "id": "Last Name",
+              "displayName": "Last Name",
+              "type": "string",
+              "required": false,
+              "display": true
+            },
+            {
+              "id": "Business Name",
+              "displayName": "Business Name",
+              "type": "string",
+              "required": false,
+              "display": true
+            },
+            {
+              "id": "Primary Email",
+              "displayName": "Primary Email",
+              "type": "string",
+              "required": false,
+              "display": true
+            },
+            {
+              "id": "Whatsapp number",
+              "displayName": "Whatsapp number",
+              "type": "string",
+              "required": false,
+              "display": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "7ca26dd3-31a7-4e5e-900b-62ea342b1e2e",
+      "name": "Append row in sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        1568,
+        576
+      ],
+      "typeVersion": 4.7,
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "XABjsVa5b13EPjeW",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "f20a3154-32f4-449e-afc6-b24b9cbcb139",
+      "name": "Remove Duplicates",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "position": [
+        1744,
+        1840
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "f2170589-1aed-40f4-8ee4-207e574b09c4",
+      "name": "Loop Over Items",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        2000,
+        1808
+      ],
+      "typeVersion": 3
+    },
+    {
+      "parameters": {
+        "jsCode": "const places = $input.first()?.json?.places || [];\nconst validPlaces = places.filter(p => p.website && p.website.startsWith('http'));\nif (validPlaces.length === 0) {\n  return [];\n}\nreturn validPlaces.map(p => ({\n  json: {\n    website: p.website,\n    businessName: p.title || null,\n    phone: p.phoneNumber || null,\n    address: p.address || null,\n    rating: p.rating || null,\n    category: p.category || null\n  }\n}));"
+      },
+      "id": "c7ec1de6-21a8-491a-928b-b70146ba451d",
+      "name": "Extract URLs",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1280,
+        1824
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "url": "https://google.serper.dev/places",
+        "options": {
+          "allowUnauthorizedCerts": true,
+          "response": {
+            "response": {
+              "fullResponse": true
+            }
+          }
+        },
+        "method": "POST",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-KEY",
+              "value": "1f50343fa57cc4f273eba14c55759eb7eceb35cf"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ q: $('When chat message received').item.json.chatInput, num: 20 }) }}"
+      },
+      "id": "cc188f92-b0d3-48a9-8ca0-77316f643608",
+      "name": "Scrape Google Maps",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1056,
+        1840
+      ],
+      "typeVersion": 4.2
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "bf0a5053-9660-457c-9581-964793bb6d7d",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              },
+              "leftValue": "={{ $json.website }}",
+              "rightValue": "schema"
+            },
+            {
+              "id": "9110b9e0-12aa-45cc-bde0-9eda8c10970e",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              },
+              "leftValue": "={{ $json.website }}",
+              "rightValue": "google"
+            },
+            {
+              "id": "fb9b6ed6-96a5-4560-ab10-b8a4b9a61a2b",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              },
+              "leftValue": "={{ $json.website }}",
+              "rightValue": "gg"
+            },
+            {
+              "id": "10500c0b-cdbd-4816-aba3-df60d69845dc",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              },
+              "leftValue": "={{ $json.website }}",
+              "rightValue": "gstatic"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "d1c8cb4c-f945-4e9f-8ad8-6bda449a79f3",
+      "name": "Filter Google URLs",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        1520,
+        1840
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "amount": 1
+      },
+      "id": "f934c064-5416-495d-94e5-eb38f3ce2521",
+      "name": "Wait2",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        2384,
+        1824
+      ],
+      "webhookId": "19cc6ed4-4fe7-485b-b879-c679e4b3374d",
+      "typeVersion": 1.1
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "10UKcmZPenW_8JjV6Tm0QDkyeT72mObLjexZwTpnKKls",
+          "mode": "id",
+          "cachedResultName": "Leads Database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10UKcmZPenW_8JjV6Tm0QDkyeT72mObLjexZwTpnKKls/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10UKcmZPenW_8JjV6Tm0QDkyeT72mObLjexZwTpnKKls/edit#gid=0"
+        },
+        "options": {}
+      },
+      "id": "55ebda22-309e-4774-bba7-a62241d3923f",
+      "name": "Get row(s) in sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        800,
+        1152
+      ],
+      "typeVersion": 4.7,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "XABjsVa5b13EPjeW",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "10UKcmZPenW_8JjV6Tm0QDkyeT72mObLjexZwTpnKKls",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10UKcmZPenW_8JjV6Tm0QDkyeT72mObLjexZwTpnKKls/edit?usp=drivesdk",
+          "cachedResultName": "Leads Via Google Search"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gid=0",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10UKcmZPenW_8JjV6Tm0QDkyeT72mObLjexZwTpnKKls/edit#gid=0",
+          "cachedResultName": "Sheet1"
+        },
+        "options": {}
+      },
+      "id": "902ff493-1ee5-4671-b87f-26f49bfd8121",
+      "name": "Get row(s) in sheet1",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        784,
+        2464
+      ],
+      "typeVersion": 4.7,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "XABjsVa5b13EPjeW",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "86467950-b3a8-4358-8885-50d80d1a092e",
+      "name": "Remove Duplicates3",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "position": [
+        1984,
+        2432
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "10UKcmZPenW_8JjV6Tm0QDkyeT72mObLjexZwTpnKKls",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10UKcmZPenW_8JjV6Tm0QDkyeT72mObLjexZwTpnKKls/edit?usp=drivesdk",
+          "cachedResultName": "Leads Via Google Search"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gid=0",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10UKcmZPenW_8JjV6Tm0QDkyeT72mObLjexZwTpnKKls/edit#gid=0",
+          "cachedResultName": "Sheet1"
+        },
+        "columns": {
+          "value": {
+            "URL": "={{ $json.URL }}",
+            "Type": "website",
+            "Socials": "={{ $json.socials }}",
+            "Rest Email": "={{ $json.email2 }}",
+            "Description": "={{ $json.description }}",
+            "Search Query": "={{ $('When chat message received').item.json.chatInput }}",
+            "Business Name": "={{ $json.businessName }}",
+            "Primary Email": "={{ $json.primaryEmail }}",
+            "Contact Number": "={{ $json.phone }}",
+            "First Name": "={{ $json.firstName }}",
+            "Last Name": "={{ $json.lastName }}",
+            "Whatsapp number": "={{ $json.whatsappNumber }}"
+          },
+          "schema": [
+            {
+              "id": "First Name",
+              "displayName": "First Name",
+              "type": "string",
+              "required": false,
+              "display": true
+            },
+            {
+              "id": "Last Name",
+              "displayName": "Last Name",
+              "type": "string",
+              "required": false,
+              "display": true
+            },
+            {
+              "id": "Business Name",
+              "displayName": "Business Name",
+              "type": "string",
+              "required": false,
+              "display": true
+            },
+            {
+              "id": "Primary Email",
+              "displayName": "Primary Email",
+              "type": "string",
+              "required": false,
+              "display": true
+            },
+            {
+              "id": "Whatsapp number",
+              "displayName": "Whatsapp number",
+              "type": "string",
+              "required": false,
+              "display": true
+            }
+          ],
+          "mappingMode": "autoMapInputData",
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "80236bfc-0818-4ae3-b6d4-2a92c06c3b27",
+      "name": "Append row in sheet2",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        2320,
+        2432
+      ],
+      "typeVersion": 4.7,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "XABjsVa5b13EPjeW",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "d7e1b48e-0eed-4c5d-bb13-597d500ae155",
+      "name": "Loop Over Items1",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        1296,
+        1072
+      ],
+      "typeVersion": 3,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Array of start indices for pagination\nconst starts = [ 1, 11, 21, 31];\n\n// Create an array of items, one per start value\nreturn starts.map(s => ({ json: { start: s } }));\n"
+      },
+      "id": "a09bc072-ee46-4ccb-b0c5-62a047bfbdbd",
+      "name": "Setting Pagination",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        848,
+        336
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "94b9b1d2-b97b-444a-9f66-deb47fc4fca0",
+      "name": "Loop for Multiple Page Search",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        1088,
+        336
+      ],
+      "typeVersion": 3
+    },
+    {
+      "parameters": {
+        "url": "https://google.serper.dev/search",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "key",
+              "value": "AIzaSyDSMkhc9YDdB66PUnnRst0aBN1dNXiJ2lE"
+            },
+            {
+              "name": "cx",
+              "value": "c0a074e5a69144ff5"
+            },
+            {
+              "name": "q",
+              "value": "={{ $('When chat message received').item.json.chatInput }}"
+            },
+            {
+              "name": "cr",
+              "value": "countryUS"
+            },
+            {
+              "name": "gl",
+              "value": "us"
+            },
+            {
+              "name": "lr",
+              "value": "lang_en"
+            },
+            {
+              "name": "start",
+              "value": "={{ $json.start }}"
+            }
+          ]
+        },
+        "options": {},
+        "method": "POST",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-KEY",
+              "value": "1f50343fa57cc4f273eba14c55759eb7eceb35cf"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ q: $('When chat message received').item.json.chatInput, page: $json.start ? Math.floor($json.start / 10) + 1 : 1, num: 10 }) }}"
+      },
+      "id": "316bc437-7e20-438c-8158-b059fbe3f608",
+      "name": "Custom Google Search API",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1392,
+        352
+      ],
+      "typeVersion": 4.2
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item => {\n  const results = item.json.organic || [];\n  return results.map(r => ({ json: r }));\n}).flat();"
+      },
+      "id": "5deb7e7c-9632-482e-8c88-e5c4b63268e4",
+      "name": "Flatten Output Items",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1632,
+        352
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item => {\n  const r = item.json;\n  return {\n    json: {\n      \"Business Name\": r.title || null,\n      \"Email ID\": null,\n      \"Contact Number\": null,\n      \"URL\": r.link || null,\n      \"Description\": r.snippet || null,\n      \"Type\": \"Google Search Result\",\n      \"Socials\": null\n    }\n  };\n});"
+      },
+      "id": "e3438fd5-74fc-475a-ac5b-ec474438663f",
+      "name": "Information Extraction",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1968,
+        352
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "compare": "selectedFields",
+        "fieldsToCompare": "=URL",
+        "options": {}
+      },
+      "id": "427a3c19-22d2-475a-be04-e91f626ebc69",
+      "name": "Remove Duplicates From Searches",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "position": [
+        2368,
+        352
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.URL }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {}
+          ]
+        },
+        "options": {
+          "allowUnauthorizedCerts": true,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "id": "2f5550b6-bff9-420e-ae2c-2a909f1bc705",
+      "name": "Scrape Site2",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1632,
+        1056
+      ],
+      "typeVersion": 4.2,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "8cade239-5400-45e5-923d-5bccb689e523",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.data }}",
+              "rightValue": ""
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "acd8b12e-520e-4fb0-9680-6e76aed217df",
+      "name": "If Site scrapped",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1936,
+        1056
+      ],
+      "typeVersion": 2.2,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst items = $input.all();\n\nfunction splitName(fullName) {\n  if (!fullName) return { firstName: '', lastName: '' };\n  const clean = fullName.replace(/^(Dr\\.|Mr\\.|Mrs\\.|Ms\\.|Prof\\.)\\s+/i, '').trim();\n  const parts = clean.split(/\\s+/);\n  if (parts.length === 1) return { firstName: parts[0], lastName: '' };\n  return { firstName: parts[0], lastName: parts.slice(1).join(' ') };\n}\n\nreturn items.map(item => {\n  const html = item.json.data || '';\n  const searchItem = $('Loop Over Items1').first()?.json || {};\n  const businessName = searchItem[\"Business Name\"] || '';\n\n  const { firstName, lastName } = splitName(businessName);\n\n  const emails = html.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-z]{2,}/g) || [];\n  const mailtoEmails = [...html.matchAll(/href=[\"']?mailto:([^\"'\\?\\s>]+)/gi)].map(m => m[1]);\n  const allEmails = [...new Set([...emails, ...mailtoEmails])];\n  const primaryEmail = allEmails[0] || '';\n\n  const phones = html.match(/(?:\\+?\\d{1,2}\\s?)?(?:\\(\\d{3}\\)|\\d{3})[-.\\s]?\\d{3}[-.\\s]?\\d{4}/g) || [];\n  const rawPhone = phones[0] || '';\n  const whatsappNumber = rawPhone.replace(/[^+0-9]/g, '');\n\n  return {\n    json: {\n      firstName,\n      lastName,\n      businessName,\n      primaryEmail,\n      whatsappNumber,\n      URL: searchItem.URL || ''\n    }\n  };\n});\n"
+      },
+      "id": "409f8d4f-fcf1-4518-8cb9-ff79ae189b1d",
+      "name": "Extract Required Fields",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        2176,
+        1040
+      ],
+      "typeVersion": 2,
+      "alwaysOutputData": false,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f-first-name",
+              "name": "First Name",
+              "type": "string",
+              "value": "={{ $json.firstName || '' }}"
+            },
+            {
+              "id": "f-last-name",
+              "name": "Last Name",
+              "type": "string",
+              "value": "={{ $json.lastName || '' }}"
+            },
+            {
+              "id": "f-biz-name",
+              "name": "Business Name",
+              "type": "string",
+              "value": "={{ $json.businessName || $('Loop Over Items1').item.json['Business Name'] || '' }}"
+            },
+            {
+              "id": "f-email",
+              "name": "Primary Email",
+              "type": "string",
+              "value": "={{ $json.primaryEmail || '' }}"
+            },
+            {
+              "id": "f-phone",
+              "name": "Whatsapp number",
+              "type": "string",
+              "value": "={{ $json.whatsappNumber || '' }}"
+            },
+            {
+              "id": "f-url",
+              "name": "URL",
+              "type": "string",
+              "value": "={{ $json.URL || $('Loop Over Items1').item.json.URL || '' }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b62e6dda-4c9f-43ba-9472-32c2800b17e3",
+      "name": "Set All Fields",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        2464,
+        1040
+      ],
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f20a894e-3505-404b-a2f8-8648bbed8301",
+              "name": "URL",
+              "type": "string",
+              "value": "={{ $json.URL }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "950f5037-68ff-4f6c-89b6-d43d016cef4d",
+      "name": "Set URL for Validation",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1024,
+        1152
+      ],
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "fieldsToMatchString": "['URL']",
+        "joinMode": "keepNonMatches",
+        "outputDataFrom": "input1",
+        "options": {
+          "fuzzyCompare": true
+        }
+      },
+      "id": "c946e609-7aa3-4fdc-abac-ce295906c4e6",
+      "name": "Not Duplicate Search Results",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        1312,
+        1328
+      ],
+      "typeVersion": 3.2
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "fc7625cf-225d-4d8e-8dd2-474bd65b6d8d",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.URL }}",
+              "rightValue": ""
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "5a42b40b-d425-4d44-b93c-c2e8115045c1",
+      "name": "If Site Exists",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1616,
+        1328
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "or",
+          "conditions": [
+            {
+              "id": "ce6a31cc-e1ac-4786-8300-c3d7553598fe",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              },
+              "leftValue": "={{ $json.Type }}",
+              "rightValue": "article"
+            },
+            {
+              "id": "89453f8b-f6b7-4c69-bac3-6f10e0a30046",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json.Type }}",
+              "rightValue": "blog"
+            },
+            {
+              "id": "e3d4cbe5-549a-4f17-b551-59e18adae86a",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "",
+              "rightValue": ""
+            }
+          ]
+        },
+        "options": {
+          "ignoreCase": false
+        }
+      },
+      "id": "793049f1-e2bb-4df7-800b-4d8dc9174dfc",
+      "name": "Exclude Articles and Blogs",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1968,
+        1328
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "31f3ec70-f562-40dd-9802-aebd49b5fbd6",
+      "name": "Remove Duplicates For Sheets",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "position": [
+        2304,
+        1312
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "10UKcmZPenW_8JjV6Tm0QDkyeT72mObLjexZwTpnKKls",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10UKcmZPenW_8JjV6Tm0QDkyeT72mObLjexZwTpnKKls/edit?usp=drivesdk",
+          "cachedResultName": "Leads Via Google Search"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gid=0",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10UKcmZPenW_8JjV6Tm0QDkyeT72mObLjexZwTpnKKls/edit#gid=0",
+          "cachedResultName": "Sheet1"
+        },
+        "columns": {
+          "value": {
+            "URL": "={{ $json.URL }}",
+            "Type": "={{ $json.Type }}",
+            "Socials": "={{ $json.Social }}",
+            "Rest Email": "={{ $json[\"Email 2\"] }}",
+            "Description": "={{ $json.Description }}",
+            "Search Query": "={{ $('When chat message received').item.json.chatInput }}",
+            "Business Name": "={{ $json.businessName }}",
+            "Primary Email": "={{ $json.primaryEmail }}",
+            "Contact Number": "={{ $json.Phone }}",
+            "First Name": "={{ $json.firstName }}",
+            "Last Name": "={{ $json.lastName }}",
+            "Whatsapp number": "={{ $json.whatsappNumber }}"
+          },
+          "schema": [
+            {
+              "id": "First Name",
+              "displayName": "First Name",
+              "type": "string",
+              "required": false,
+              "display": true
+            },
+            {
+              "id": "Last Name",
+              "displayName": "Last Name",
+              "type": "string",
+              "required": false,
+              "display": true
+            },
+            {
+              "id": "Business Name",
+              "displayName": "Business Name",
+              "type": "string",
+              "required": false,
+              "display": true
+            },
+            {
+              "id": "Primary Email",
+              "displayName": "Primary Email",
+              "type": "string",
+              "required": false,
+              "display": true
+            },
+            {
+              "id": "Whatsapp number",
+              "displayName": "Whatsapp number",
+              "type": "string",
+              "required": false,
+              "display": true
+            }
+          ],
+          "mappingMode": "autoMapInputData",
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "a54d259f-40d5-4990-ad2b-d06b43ed3f76",
+      "name": "Add Search Results in Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        2576,
+        1312
+      ],
+      "typeVersion": 4.7,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "XABjsVa5b13EPjeW",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\nconst chatInput = item.chatInput || '';\nconst formattedQuery = chatInput.replaceAll(' ', '+');\n\nreturn [{\n  json: {\n    \"searchQuery\": formattedQuery\n  }\n}];"
+      },
+      "id": "97a13530-fda8-4ce3-8cd0-1ce2774854f7",
+      "name": "Prepare Query for Maps",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        816,
+        1824
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.website }}",
+        "options": {
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      },
+      "id": "989528e0-41fa-4f4f-ac78-3c48ff95c732",
+      "name": "Scrape Map Sites",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        2192,
+        1824
+      ],
+      "typeVersion": 4.2,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "\n// --- Safety Check ---\nif (!items[0] || !items[0].json) {\n  return [{\n    json: {\n      firstName: '',\n      lastName: '',\n      businessName: '',\n      primaryEmail: '',\n      whatsappNumber: '',\n      URL: ''\n    }\n  }];\n}\n\nconst mapItem = $('Loop Over Items').first()?.json || {};\nconst htmlString = items[0].json.data || '';\n\n// --- Business Name & Contact Name Extraction ---\nlet businessName = mapItem.businessName || '';\nlet contactName = '';\n\nconst jsonLdRegex = /<script[^>]*type=[\"']?application\\/ld\\+json[\"']?[^>]*>([\\s\\S]*?)<\\/script>/gi;\nconst jsonLdMatches = [...htmlString.matchAll(jsonLdRegex)];\nfor (const match of jsonLdMatches) {\n  try {\n    const jsonContent = JSON.parse(match[1]);\n    if (!businessName && jsonContent.name) {\n      businessName = jsonContent.name;\n    }\n    if (jsonContent.founder?.name || jsonContent.employee?.name || jsonContent.author?.name) {\n      contactName = jsonContent.founder?.name || jsonContent.employee?.name || jsonContent.author?.name;\n    }\n  } catch (e) {}\n}\n\nif (!businessName) {\n  const ogTitleMatch = htmlString.match(/<meta[^>]*property=[\"']?og:title[\"']?[^>]*content=[\"']?([^\"'>]*)[\"']?/i);\n  if (ogTitleMatch && ogTitleMatch[1]) {\n    businessName = ogTitleMatch[1].split(/[-|]/)[0].trim();\n  }\n}\n\nif (!businessName) {\n  const titleMatch = htmlString.match(/<title>([\\s\\S]*?)<\\/title>/i);\n  if (titleMatch && titleMatch[1]) {\n    businessName = titleMatch[1].split(/[-|]/)[0].trim();\n  }\n}\n\n// --- Name Splitting Helper ---\nfunction splitName(fullName) {\n  if (!fullName) return { firstName: '', lastName: '' };\n  const clean = fullName.replace(/^(Dr\\.|Mr\\.|Mrs\\.|Ms\\.|Prof\\.)\\s+/i, '').trim();\n  const parts = clean.split(/\\s+/);\n  if (parts.length === 1) return { firstName: parts[0], lastName: '' };\n  return { firstName: parts[0], lastName: parts.slice(1).join(' ') };\n}\n\nconst { firstName, lastName } = splitName(contactName || businessName);\n\n// --- Phone / Whatsapp Extraction ---\nconst phoneRegex = /(?:\\+?1[ -]?)?\\(?\\d{3}\\)?[-.\\s]?\\d{3}[-.\\s]?\\d{4}/g;\nconst foundPhones = htmlString.match(phoneRegex) || [];\nconst rawPhone = mapItem.phone || foundPhones[0] || '';\nconst whatsappNumber = rawPhone.replace(/[^+0-9]/g, '');\n\n// --- Email Extraction ---\nconst plainTextEmails = htmlString.match(/\\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}\\b/gi) || [];\nconst mailtoEmails = [...htmlString.matchAll(/href=[\"']?mailto:([^\"'\\?\\s>]+)/gi)].map(m => m[1]);\nconst allEmails = [...new Set([...plainTextEmails, ...mailtoEmails])];\nconst primaryEmail = allEmails[0] || '';\n\nlet websiteUrl = mapItem.website || '';\nif (websiteUrl && typeof websiteUrl === 'string' && !websiteUrl.endsWith('/')) {\n  websiteUrl += '/';\n}\n\nreturn [{\n  json: {\n    firstName,\n    lastName,\n    businessName,\n    primaryEmail,\n    whatsappNumber,\n    URL: websiteUrl\n  }\n}];\n"
+      },
+      "id": "c1ced8af-1360-4baa-9908-297658a1ee91",
+      "name": "Extract Information",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        2592,
+        1808
+      ],
+      "typeVersion": 2,
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f20a894e-3505-404b-a2f8-8648bbed8301",
+              "name": "URL",
+              "type": "string",
+              "value": "={{ $json.URL }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "125bd542-02c5-42e1-9bca-ee8d50713c97",
+      "name": "Set URL Validaiton",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1056,
+        2464
+      ],
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "fieldsToMatchString": "['URL']",
+        "joinMode": "keepNonMatches",
+        "outputDataFrom": "input1",
+        "options": {
+          "fuzzyCompare": true
+        }
+      },
+      "id": "92ca228a-3ed8-4963-8285-7910c135e79f",
+      "name": "Validating Unique Results",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        1360,
+        2448
+      ],
+      "typeVersion": 3.2
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "fc7625cf-225d-4d8e-8dd2-474bd65b6d8d",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.URL }}",
+              "rightValue": ""
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "dec9a165-c320-4b71-8ea8-7b6e443dfe6a",
+      "name": "If Site exists",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1664,
+        2448
+      ],
+      "typeVersion": 2.2
+    }
+  ],
+  "nodeGroups": [],
+  "activeVersion": null,
+  "meta": {
+    "templateId": "2605",
+    "templateCredsSetupCompleted": true,
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp"
+  }
+}

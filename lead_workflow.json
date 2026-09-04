@@ -1,0 +1,319 @@
+{
+  "id": "JZgWlhV1YeyrTWLs",
+  "name": "lead",
+  "active": false,
+  "isArchived": false,
+  "versionId": "aa6904b0-34e4-4bf8-baa1-4f04b918d169",
+  "activeVersionId": null,
+  "triggerCount": 0,
+  "nodeCount": 7,
+  "createdAt": "2026-08-29T08:17:05.546Z",
+  "updatedAt": "2026-08-29T08:17:05.546Z",
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true
+  },
+  "tags": [],
+  "parentFolderId": null,
+  "description": "Comprehensive lead generation, automated validation, scoring and triage workflow.",
+  "scopes": [
+    "execution:reveal",
+    "workflow:create",
+    "workflow:delete",
+    "workflow:disableRedaction",
+    "workflow:enableRedaction",
+    "workflow:execute",
+    "workflow:execute-chat",
+    "workflow:export",
+    "workflow:import",
+    "workflow:list",
+    "workflow:move",
+    "workflow:publish",
+    "workflow:read",
+    "workflow:share",
+    "workflow:unpublish",
+    "workflow:unshare",
+    "workflow:update"
+  ],
+  "canExecute": true,
+  "connections": {
+    "Lead Webhook": {
+      "main": [
+        [
+          {
+            "node": "Process & Score Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process & Score Lead": {
+      "main": [
+        [
+          {
+            "node": "Is High Priority?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lead Form": {
+      "main": [
+        [
+          {
+            "node": "Process & Score Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is High Priority?": {
+      "main": [
+        [
+          {
+            "node": "Tag Hot Lead",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Tag Standard Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tag Hot Lead": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tag Standard Lead": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "76292bdb-ef46-450f-bf3a-2f71427180cf",
+      "name": "Lead Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lead",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "webhookId": "6edb2d7f-4b44-4f5e-820e-4f4bed428c0c"
+    },
+    {
+      "id": "5a22a3e5-dee4-4a55-862f-06edf30ffb9d",
+      "name": "Process & Score Lead",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        96
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "\nconst item = $input.item.json;\nconst data = item.body ? item.body : item;\n\nconst name = (data.name || data.fullName || 'Unknown').trim();\nconst email = (data.email || '').trim().toLowerCase();\nconst phone = (data.phone || data.phoneNumber || '').trim();\nconst company = (data.company || '').trim();\nconst message = (data.message || data.requirements || '').trim();\nconst budget = data.budget || '';\nconst source = data.source || (item.body ? 'Webhook' : 'Web Form');\n\nlet score = 50;\nif (email && email.includes('@')) score += 15;\nif (phone) score += 10;\nif (company) score += 10;\nif (budget.includes('20000') || budget.includes('5000')) score += 15;\nif (message.length > 30) score += 10;\n\nlet priority = 'Normal';\nlet status = 'Warm';\nif (score >= 80) {\n  priority = 'High';\n  status = 'Hot';\n} else if (score < 60) {\n  priority = 'Low';\n  status = 'Cold';\n}\n\nreturn {\n  leadId: 'LEAD-' + Math.floor(100000 + Math.random() * 900000),\n  name,\n  email,\n  phone,\n  company,\n  message,\n  budget,\n  source,\n  score,\n  priority,\n  status,\n  receivedAt: new Date().toISOString()\n};\n"
+      }
+    },
+    {
+      "id": "ad809aa2-765b-414c-b8c8-08b8e1c01363",
+      "name": "Lead Form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        0,
+        192
+      ],
+      "parameters": {
+        "formTitle": "New Lead Submission",
+        "formDescription": "Submit your project details and contact information.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Full Name",
+              "fieldName": "name",
+              "fieldType": "text",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email Address",
+              "fieldName": "email",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Phone Number",
+              "fieldName": "phone",
+              "fieldType": "text",
+              "requiredField": false
+            },
+            {
+              "fieldLabel": "Company / Organization",
+              "fieldName": "company",
+              "fieldType": "text",
+              "requiredField": false
+            },
+            {
+              "fieldLabel": "Budget / Project Size",
+              "fieldName": "budget",
+              "fieldType": "dropdown",
+              "requiredField": false,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "$1000 - $5000"
+                  },
+                  {
+                    "option": "$5000 - $20000"
+                  },
+                  {
+                    "option": "$20000+"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Project Requirements / Message",
+              "fieldName": "message",
+              "fieldType": "textarea",
+              "requiredField": true
+            }
+          ]
+        },
+        "responseMode": "onReceived"
+      },
+      "webhookId": "433aac78-f401-4972-bc8e-09c5f294d515"
+    },
+    {
+      "id": "349ea580-7ca6-4b4f-85cc-a01ebf984653",
+      "name": "Is High Priority?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        448,
+        96
+      ],
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.priority }}",
+              "rightValue": "High",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc30a3f9-6462-414c-88c7-33ed795fdc91",
+      "name": "Tag Hot Lead",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        672,
+        0
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": true,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "action-tag",
+              "name": "recommendedAction",
+              "value": "Immediate Outreach within 15 mins",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "be68c917-72ed-47e3-9e34-98a87fc4b98a",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        896,
+        96
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { success: true, message: \"Lead captured successfully\", leadId: $json.leadId, status: $json.status } }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "c8220c83-a10c-4019-b842-c82a84bbc928",
+      "name": "Tag Standard Lead",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        672,
+        192
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": true,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "action-tag-std",
+              "name": "recommendedAction",
+              "value": "Add to automated nurture sequence",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "nodeGroups": [],
+  "activeVersion": null,
+  "meta": {
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp"
+  }
+}
