@@ -32,11 +32,29 @@
         </div>
       </div>
 
+      <!-- Navigation View Switcher (Part 4) -->
+      <div class="nav-view-switcher">
+        <button class="nav-tab-btn active" id="viewLeadsTabBtn">
+          <i data-lucide="users"></i>
+          <span>Lead Extractor</span>
+        </button>
+        <button class="nav-tab-btn" id="viewAuditTabBtn">
+          <i data-lucide="bar-chart-3"></i>
+          <span>Website Audit Analytics</span>
+        </button>
+      </div>
+
       <!-- Quick Status & System Actions -->
       <div class="nav-actions">
+        <button class="nav-btn btn-queue" id="openQueueBtn" title="Background Website Audit Queue">
+          <i data-lucide="clock"></i>
+          <span>Audit Queue</span>
+          <span class="queue-badge-count" id="queueBadgeCount">0</span>
+        </button>
+
         <div class="connection-status-pill" id="statusPill" title="Integration Status">
           <span class="status-dot pulse-online"></span>
-          <span class="status-label" id="statusLabel">n8n Agent Ready</span>
+          <span class="status-label" id="statusLabel">System Online</span>
         </div>
 
         <button class="nav-btn btn-settings" id="openSettingsBtn" title="Webhook & API Settings">
@@ -157,6 +175,21 @@
             <div class="suggestions-tags" id="promptSuggestions">
               <!-- Dynamically populated based on active category -->
             </div>
+          </div>
+
+          <!-- Non Website Finder Feature -->
+          <div class="non-website-feature-box" id="nonWebsiteFeatureBox">
+            <label class="custom-toggle non-website-toggle" for="nonWebsiteOnlyToggle">
+              <input type="checkbox" id="nonWebsiteOnlyToggle">
+              <span class="toggle-slider"></span>
+              <div class="non-website-label-group">
+                <span class="toggle-text">
+                  Non Website
+                  <span class="badge-feature-new">No-Site Finder</span>
+                </span>
+                <span class="non-website-sub">Find only businesses that do not have a website</span>
+              </div>
+            </label>
           </div>
         </div>
 
@@ -360,6 +393,35 @@
           </div>
         </div>
 
+        <!-- Audit Filters & Bulk Actions Toolbar (Part 1) -->
+        <div class="audit-toolbar-bar">
+          <div class="audit-filters-group" id="auditFiltersGroup">
+            <button class="audit-filter-pill active" data-filter="all">All Leads (<span id="filterCountAll">0</span>)</button>
+            <button class="audit-filter-pill" data-filter="has_website">Website Available (<span id="filterCountWebsite">0</span>)</button>
+            <button class="audit-filter-pill" data-filter="no_website">No Website (<span id="filterCountNoWebsite">0</span>)</button>
+            <button class="audit-filter-pill" data-filter="not_audited">Not Audited (<span id="filterCountNotAudited">0</span>)</button>
+            <button class="audit-filter-pill" data-filter="audited">Audited (<span id="filterCountAudited">0</span>)</button>
+            <button class="audit-filter-pill" data-filter="failed">Audit Failed / Offline (<span id="filterCountFailed">0</span>)</button>
+          </div>
+
+          <div class="audit-bulk-actions">
+            <!-- Quick Direct URL Audit Box -->
+            <div class="quick-audit-box">
+              <input type="url" id="quickAuditUrlInput" placeholder="Direct Audit URL (e.g. https://example.com)" class="quick-audit-input">
+              <button class="btn-quick-audit" id="quickAuditBtn" title="Direct Audit Any Live Website">
+                <i data-lucide="play-circle"></i>
+                <span>Audit URL</span>
+              </button>
+            </div>
+
+            <button class="btn-bulk-audit" id="bulkAuditBtn" disabled title="Audit selected leads with websites">
+              <i data-lucide="scan"></i>
+              <span>Audit Selected</span>
+              <span id="bulkSelectedCount" style="margin-left: 2px;">(0)</span>
+            </button>
+          </div>
+        </div>
+
         <!-- Spreadsheet Viewport -->
         <div class="spreadsheet-viewport">
           <div class="table-responsive-wrapper">
@@ -370,7 +432,7 @@
                     <input type="checkbox" id="selectAllCheckbox" title="Select All">
                   </th>
                   <th class="col-index">#</th>
-                  <!-- Exact 5 columns required by user -->
+                  <!-- Exact 5 core lead columns preserved -->
                   <th class="col-firstname sortable" data-sort="firstName">
                     <div class="th-content">
                       <i data-lucide="user"></i>
@@ -406,6 +468,29 @@
                       <i data-lucide="arrow-up-down" class="sort-icon"></i>
                     </div>
                   </th>
+                  <!-- Added Website Audit Columns (Part 1) -->
+                  <th class="col-website sortable" data-sort="websiteUrl">
+                    <div class="th-content">
+                      <i data-lucide="globe"></i>
+                      <span>Website URL</span>
+                      <i data-lucide="arrow-up-down" class="sort-icon"></i>
+                    </div>
+                  </th>
+                  <th class="col-audit-status sortable" data-sort="auditStatus">
+                    <div class="th-content">
+                      <i data-lucide="activity"></i>
+                      <span>Audit Status</span>
+                      <i data-lucide="arrow-up-down" class="sort-icon"></i>
+                    </div>
+                  </th>
+                  <th class="col-health-score sortable" data-sort="healthScore">
+                    <div class="th-content">
+                      <i data-lucide="shield-check"></i>
+                      <span>Health Score</span>
+                      <i data-lucide="arrow-up-down" class="sort-icon"></i>
+                    </div>
+                  </th>
+                  <th class="col-audit-actions">Audit Action</th>
                   <th class="col-actions">Actions</th>
                 </tr>
               </thead>
@@ -469,13 +554,13 @@
               <span>n8n Webhook Endpoint URL</span>
             </label>
             <input 
-              type="url" 
+              type="text" 
               id="n8nWebhookUrl" 
               class="styled-input" 
-              placeholder="https://risuan20-gmail-com.sg-node8n.serverdoor.com/webhook/sync-sheets"
-              value="https://risuan20-gmail-com.sg-node8n.serverdoor.com/webhook/sync-sheets"
+              placeholder="/api/sync-sheets"
+              value="/api/sync-sheets"
             />
-            <p class="form-help">Live n8n webhook trigger URL for direct Google Sheets appending.</p>
+            <p class="form-help">Webhook or local API endpoint (/api/sync-sheets) for Google Sheets appending.</p>
           </div>
 
           <div class="form-group">
@@ -512,25 +597,316 @@
       </div>
     </div>
 
-    <!-- Lead Detail Modal -->
-    <div class="modal-overlay hidden" id="leadDetailModal">
-      <div class="modal-card lead-detail-card">
+    <!-- ================= PART 4: AUDIT ANALYTICS DASHBOARD VIEW ================= -->
+    <section class="audit-analytics-view hidden" id="auditAnalyticsView">
+      <div class="analytics-header-row">
+        <div>
+          <h2>Website Audit & Analytics Intelligence</h2>
+          <p class="sheet-subtitle">Real-time Technical Diagnostics, Core Web Vitals & Commercial Dev Opportunities</p>
+        </div>
+        <div style="display: flex; gap: 10px;">
+          <button class="nav-btn" id="refreshAnalyticsBtn">
+            <i data-lucide="refresh-cw"></i>
+            <span>Refresh Analytics</span>
+          </button>
+          <button class="nav-btn btn-settings" id="backToLeadsBtn">
+            <i data-lucide="arrow-left"></i>
+            <span>Back to Leads Sheet</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Stat Widgets (Part 4) -->
+      <div class="stat-widgets-grid">
+        <div class="stat-widget-card">
+          <div class="stat-widget-icon" style="background: rgba(6, 182, 212, 0.15); color: var(--cyan-primary);">
+            <i data-lucide="globe"></i>
+          </div>
+          <div class="stat-widget-data">
+            <span class="stat-val" id="statTotalAudited">0</span>
+            <span class="stat-lbl">Total Websites Audited</span>
+          </div>
+        </div>
+
+        <div class="stat-widget-card">
+          <div class="stat-widget-icon" style="background: rgba(16, 185, 129, 0.15); color: var(--emerald-primary);">
+            <i data-lucide="shield-check"></i>
+          </div>
+          <div class="stat-widget-data">
+            <span class="stat-val" id="statAvgScore">0</span>
+            <span class="stat-lbl">Avg Health Score (0-100)</span>
+          </div>
+        </div>
+
+        <div class="stat-widget-card">
+          <div class="stat-widget-icon" style="background: rgba(244, 63, 94, 0.15); color: var(--rose-primary);">
+            <i data-lucide="alert-octagon"></i>
+          </div>
+          <div class="stat-widget-data">
+            <span class="stat-val" id="statCriticalIssues">0</span>
+            <span class="stat-lbl">Critical Issues Found</span>
+          </div>
+        </div>
+
+        <div class="stat-widget-card">
+          <div class="stat-widget-icon" style="background: rgba(99, 102, 241, 0.15); color: var(--indigo-primary);">
+            <i data-lucide="search"></i>
+          </div>
+          <div class="stat-widget-data">
+            <span class="stat-val" id="statSeoIssues">0</span>
+            <span class="stat-lbl">SEO Issues Detected</span>
+          </div>
+        </div>
+
+        <div class="stat-widget-card">
+          <div class="stat-widget-icon" style="background: rgba(245, 158, 11, 0.15); color: var(--amber-primary);">
+            <i data-lucide="gauge"></i>
+          </div>
+          <div class="stat-widget-data">
+            <span class="stat-val" id="statPerfIssues">0</span>
+            <span class="stat-lbl">Performance Bottlenecks</span>
+          </div>
+        </div>
+
+        <div class="stat-widget-card">
+          <div class="stat-widget-icon" style="background: rgba(168, 85, 247, 0.15); color: var(--purple-primary);">
+            <i data-lucide="smartphone"></i>
+          </div>
+          <div class="stat-widget-data">
+            <span class="stat-val" id="statMobileIssues">0</span>
+            <span class="stat-lbl">Mobile UI/UX Issues</span>
+          </div>
+        </div>
+
+        <div class="stat-widget-card">
+          <div class="stat-widget-icon" style="background: rgba(236, 72, 153, 0.15); color: #ec4899;">
+            <i data-lucide="lock"></i>
+          </div>
+          <div class="stat-widget-data">
+            <span class="stat-val" id="statSecurityIssues">0</span>
+            <span class="stat-lbl">Security Findings</span>
+          </div>
+        </div>
+
+        <div class="stat-widget-card">
+          <div class="stat-widget-icon" style="background: rgba(34, 211, 238, 0.15); color: var(--cyan-hover);">
+            <i data-lucide="sparkles"></i>
+          </div>
+          <div class="stat-widget-data">
+            <span class="stat-val" id="statDevOpportunities">0</span>
+            <span class="stat-lbl">AI Dev Opportunities</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts & Breakdown Grids -->
+      <div class="charts-grid-two">
+        <!-- Issues by Category -->
+        <div class="chart-card-box">
+          <div class="chart-card-header">
+            <h4><i data-lucide="layers" style="width: 16px; margin-right: 6px; color: var(--cyan-primary);"></i> Issues by Category</h4>
+            <span class="sheet-subtitle" id="totalCategoryIssuesCount">0 issues</span>
+          </div>
+          <div id="categoryBreakdownBars">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+
+        <!-- Issues by Severity -->
+        <div class="chart-card-box">
+          <div class="chart-card-header">
+            <h4><i data-lucide="alert-triangle" style="width: 16px; margin-right: 6px; color: var(--amber-primary);"></i> Issues by Severity</h4>
+            <span class="sheet-subtitle">Risk Distribution</span>
+          </div>
+          <div id="severityBreakdownBars">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Health Score Distribution & Recent Audits -->
+      <div class="charts-grid-two">
+        <div class="chart-card-box">
+          <div class="chart-card-header">
+            <h4><i data-lucide="pie-chart" style="width: 16px; margin-right: 6px; color: var(--emerald-primary);"></i> Website Health Distribution</h4>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 10px;">
+            <div class="category-bar-row">
+              <span class="category-bar-label" style="color: var(--emerald-primary);">Good (80 - 100)</span>
+              <div class="category-bar-track"><div class="category-bar-fill" id="healthDistGood" style="background: var(--emerald-primary); width: 0%;"></div></div>
+              <span class="category-bar-count" id="countDistGood">0</span>
+            </div>
+            <div class="category-bar-row">
+              <span class="category-bar-label" style="color: var(--amber-primary);">Average (50 - 79)</span>
+              <div class="category-bar-track"><div class="category-bar-fill" id="healthDistAvg" style="background: var(--amber-primary); width: 0%;"></div></div>
+              <span class="category-bar-count" id="countDistAvg">0</span>
+            </div>
+            <div class="category-bar-row">
+              <span class="category-bar-label" style="color: var(--rose-primary);">Poor (< 50)</span>
+              <div class="category-bar-track"><div class="category-bar-fill" id="healthDistPoor" style="background: var(--rose-primary); width: 0%;"></div></div>
+              <span class="category-bar-count" id="countDistPoor">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-card-box">
+          <div class="chart-card-header">
+            <h4><i data-lucide="history" style="width: 16px; margin-right: 6px; color: var(--indigo-primary);"></i> Recent Audits</h4>
+          </div>
+          <div style="max-height: 220px; overflow-y: auto;" id="recentAuditsList">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PART 3 & 5: DEDICATED AUDIT DETAILS PANEL ================= -->
+    <div class="modal-overlay hidden" id="auditDetailModal">
+      <div class="modal-card audit-modal-wide">
         <div class="modal-header">
           <div class="modal-title">
-            <i data-lucide="user-check" class="text-emerald"></i>
-            <h3 id="modalLeadName">Lead Profile</h3>
+            <i data-lucide="shield-check" class="text-cyan"></i>
+            <h3 id="auditModalTitle">Website Audit & Technical Intelligence</h3>
           </div>
-          <button class="modal-close-btn" id="closeDetailBtn"><i data-lucide="x"></i></button>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <a href="#" id="modalDownloadPdfBtn" target="_blank" class="action-btn btn-export-csv" style="padding: 6px 14px; text-decoration: none;">
+              <i data-lucide="download"></i>
+              <span>Download PDF Report</span>
+            </a>
+            <button class="modal-close-btn" id="closeAuditModalBtn"><i data-lucide="x"></i></button>
+          </div>
         </div>
-        <div class="modal-body" id="modalLeadContent">
-          <!-- Dynamic details injected here -->
+
+        <div class="modal-body" style="padding: 24px;">
+          <!-- Hero Card -->
+          <div class="audit-hero-card">
+            <div class="hero-left">
+              <h3 id="auditHeroBizName">Business Name</h3>
+              <a href="#" target="_blank" id="auditHeroUrl" class="hero-url-pill">
+                <i data-lucide="external-link"></i>
+                <span id="auditHeroUrlText">https://example.com</span>
+              </a>
+              <p style="font-size: 0.78rem; color: var(--text-secondary); margin-top: 6px;" id="auditHeroMeta">
+                Audit Status: Completed • Engine: Playwright + axe-core + Chromium
+              </p>
+            </div>
+            <div class="hero-health-box">
+              <div style="text-align: right;">
+                <span style="font-size: 0.72rem; color: var(--text-secondary); text-transform: uppercase; font-weight: 700;">Overall Health</span>
+                <div style="font-size: 0.8rem; color: var(--text-secondary);" id="auditIssueCountSummary">0 Issues Detected</div>
+              </div>
+              <div class="health-gauge-circle" id="auditHeroHealthGauge" style="background: var(--emerald-primary);">
+                85
+              </div>
+            </div>
+          </div>
+
+          <!-- Category Scores Grid -->
+          <div class="audit-categories-grid" id="auditCategoriesGrid">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Modal Nav Tabs -->
+          <div class="modal-nav-tabs">
+            <button class="modal-tab-btn active" data-tab="issues">
+              <i data-lucide="alert-triangle"></i>
+              <span>Detected Issues (<span id="modalIssueTabCount">0</span>)</span>
+            </button>
+            <button class="modal-tab-btn" data-tab="opportunities">
+              <i data-lucide="sparkles"></i>
+              <span>AI Service Opportunities (<span id="modalOppTabCount">0</span>)</span>
+            </button>
+            <button class="modal-tab-btn" data-tab="outreach">
+              <i data-lucide="mail"></i>
+              <span>Client Outreach Email</span>
+            </button>
+            <button class="modal-tab-btn" data-tab="metrics">
+              <i data-lucide="cpu"></i>
+              <span>Core Web Vitals & Metrics</span>
+            </button>
+          </div>
+
+          <!-- Tab Content 1: Issues -->
+          <div class="tab-pane active" id="tabContentIssues">
+            <div class="issues-list-container" id="auditIssuesList">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Tab Content 2: Opportunities -->
+          <div class="tab-pane hidden" id="tabContentOpportunities">
+            <div class="opportunities-grid" id="auditOpportunitiesGrid">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Tab Content 3: Outreach Email -->
+          <div class="tab-pane hidden" id="tabContentOutreach">
+            <div class="outreach-box-card">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-white);">AI-Generated Client Outreach Pitch (Verified Findings Only)</span>
+                <button class="nav-btn btn-settings" id="copyOutreachEmailBtn" style="padding: 4px 12px;">
+                  <i data-lucide="copy"></i>
+                  <span>Copy to Clipboard</span>
+                </button>
+              </div>
+              <textarea class="outreach-textarea" id="outreachEmailText" readonly></textarea>
+            </div>
+          </div>
+
+          <!-- Tab Content 4: Raw Metrics -->
+          <div class="tab-pane hidden" id="tabContentMetrics">
+            <div id="auditMetricsGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn-cancel" id="closeAuditModalFooterBtn">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= PART 7: AUDIT QUEUE DRAWER / MODAL ================= -->
+    <div class="modal-overlay hidden" id="auditQueueModal">
+      <div class="modal-card queue-modal-card">
+        <div class="modal-header">
+          <div class="modal-title">
+            <i data-lucide="clock" class="text-cyan"></i>
+            <h3>Background Website Audit Queue</h3>
+          </div>
+          <button class="modal-close-btn" id="closeQueueModalBtn"><i data-lucide="x"></i></button>
+        </div>
+        <div class="modal-body" style="padding: 20px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+            <div style="display: flex; gap: 12px; font-size: 0.8rem;">
+              <span>Active Workers: <strong id="queueActiveWorkers" class="text-cyan">0 / 2</strong></span>
+              <span>Pending: <strong id="queuePendingCount" class="text-purple">0</strong></span>
+              <span>Running: <strong id="queueRunningCount" class="text-cyan">0</strong></span>
+              <span>Completed: <strong id="queueCompletedCount" class="text-emerald">0</strong></span>
+            </div>
+            <button class="row-audit-btn" id="refreshQueueBtn" title="Refresh Queue Status">
+              <i data-lucide="refresh-cw"></i>
+            </button>
+          </div>
+          <table class="queue-items-table">
+            <thead>
+              <tr>
+                <th>Target Website</th>
+                <th>Business</th>
+                <th>Status</th>
+                <th>Enqueued</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="queueTableBody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
         </div>
         <div class="modal-footer">
-          <button class="btn-cancel" id="closeDetailFooterBtn">Close</button>
-          <a href="#" target="_blank" class="btn-whatsapp-chat" id="modalWhatsappDirectLink">
-            <i data-lucide="message-circle"></i>
-            <span>Chat on WhatsApp</span>
-          </a>
+          <button class="btn-cancel" id="closeQueueFooterBtn">Close</button>
         </div>
       </div>
     </div>
